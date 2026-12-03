@@ -58,7 +58,7 @@ def ev(G):
    else:mt+=sg*100;ps+=sg*MP[j]
  v=mt+ps+int(mt*(24-pc)/96)
  return v if sd==0 else -v
-MATE=100000;CAP=7000;TT={};ND=[0];AB=[0]
+MATE=100000;CAP=8000;TT={};ND=[0];AB=[0]
 def sr(G,d,a,b,ply):
  ND[0]+=1
  if AB[0]or ND[0]>CAP:AB[0]=1;return 0
@@ -91,7 +91,7 @@ def sr(G,d,a,b,ply):
 def txt(pa):return "".join("abcdefgh"[((s&3)<<1)|(s>>2&1)]+str((s>>2)+1)for s in pa)
 def choose(pos,legal,nm):
  global CAP
- CAP=7000 if nm<20 else 5200 if nm<50 else 3400
+ CAP=8000 if nm<20 else 6000 if nm<50 else 4000
  f=pos.split();B=W=K=0
  for i,ch in enumerate(f[0]):
   if ch in"bB":B|=1<<i

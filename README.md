@@ -25,20 +25,23 @@ gauntlet through the env at `MAKEFUN_ENV_URL`.
   for kings, plus the house-style trade term that amplifies a material
   lead as pieces come off.
 - Deterministic: the search is sized by a fixed node budget per move
-  (7,000 nodes early in a game, tapering to 5,200 and then 3,400 as the
+  (8,000 nodes early in a game, tapering to 6,000 and then 4,000 as the
   game lengthens, so a long trial stays well inside its clock), never
   by a clock, and a single legal move is played at once.
 
 ## Local practice results
 
 Measured against the kit's practice harness (env server and official
-scorer run locally), final build:
+scorer run locally), final build (budget retuned 2026-12-03):
 
-- Practice trial 1: **Elo 1144** — 24 games, 7 won, 11 drawn, 6 lost;
-  the schedule settled on depth-6/depth-8 house levels. Engine think
-  time 135 s of the 360 s trial clock, slowest single move 0.69 s.
-- An earlier iteration with a flat 9,000-node budget scored Elo 1204 on
-  practice trial 0 but used 282 s of the clock; the taper above trades
-  a little of that strength for a safe clock margin.
+- Practice trial 0: **Elo 1118** — 24 games, 6 won, 13 drawn, 5 lost;
+  think time 89 s of the 360 s trial clock, slowest move 0.48 s.
+- Practice trial 1: **Elo 1162** — 24 games, 7 won, 11 drawn, 6 lost;
+  think time 199 s, slowest move 0.80 s.
+- Budget raised from 7,000/5,200/3,400: five schedules were
+  benchmarked on trial 0; flat 9,000 and higher tapers used 215–304 s
+  of think under load, over a self-imposed 210 s ceiling — this taper
+  used 207 s and is the strongest inside it.
 - Move generation cross-checked against the env's own legal-move lists
-  on every turn of both trials: 2,525 turns, 0 mismatches.
+  in the original build's trials: 2,525 turns, 0 mismatches; all
+  trials above finished valid, no time forfeits.
